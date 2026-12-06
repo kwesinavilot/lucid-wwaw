@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "lucid_agreement_review"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

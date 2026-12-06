@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.otari.ai https://eu.api.otari.ai https://otari.ai https://openrouter.ai https://generativelanguage.googleapis.com https://api.groq.com https://api.openai.com https://api.anthropic.com; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'; require-trusted-types-for 'script'; trusted-types agentify-website">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Let your visitors check your agreements with Lucid. Three lines in your manifest and a bridge file.">
+  <title>For site owners - Lucid</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">L</span> Lucid</a>
+    <nav aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="settings.html">Model settings</a>
+      <a href="site-owners.html" aria-current="page">For site owners</a>
+      <a href="about.html">About and privacy</a>
+    </nav>
+  </header>
+  <main id="main" class="narrow">
+    <h1>For site owners</h1>
+    <p class="lead">Your site can ask Lucid to review the agreement it already shows. Lucid runs in your visitor&rsquo;s browser, on their key, after they agree on a card. Nothing goes through our servers.</p>
+    <h2>Three lines in your manifest</h2>
+    <p>In your <code>agent-manifest.json</code>, name Lucid&rsquo;s origin as an allowed peer, keep the policy closed, and give the network URL in your front agent&rsquo;s tools:</p>
+    <pre id="manifest-lines" class="code"><code>"allowed_peers": ["https://lucid.example"],
+"peer_policy": { "mode": "closed" },
+"tools": ["https://lucid.example/lucid_agreement_review"]</code></pre>
+    <p>Replace <code>https://lucid.example</code> with the address where Lucid is hosted. Add a matching <code>link_labels</code> entry so the card names Lucid. The full steps are in <code>references/linking.md</code> of the agentify-website skill.</p>
+    <h2>What your visitor sees</h2>
+    <p>A card asks before anything is sent. It says who asks, that the request text including the agreement is sent, that their model key, chat history and private context are not, and that it runs in their browser on their model. They choose Allow once, Allow for this site, or Decline.</p>
+    <h2>Try the example</h2>
+    <p>Brightloan is a made-up lender that calls Lucid. <a id="brightloan-link" href="http://localhost:8081/">Open the Brightloan demo</a>. It is a demo site, not a real lender.</p>
+    <h2>Check your setup</h2>
+    <p>This check loads Lucid&rsquo;s public files from your browser, as another site would. Enter the address of your own agentic site&rsquo;s network, or leave the default to check Lucid.</p>
+    <label for="check-url">Network address</label>
+    <input id="check-url" type="url" inputmode="url" autocomplete="off">
+    <div class="actions"><button type="button" id="check-btn" class="primary">Check</button></div>
+    <p id="check-result" role="status" class="note"></p>
+    <p class="note">The check needs the other site to send CORS headers on its public files. Your server and the command line tool <code>check_partner.mjs</code> give more detail.</p>
+  </main>
+  <footer class="site-footer">
+    <p>Plain-language summary, not legal advice. Lucid reads the agreement in your browser, with your own model key.</p>
+    <p><a href="about.html">About and privacy</a> &middot; <a href="lucid_agreement_review.network.json">Network file</a> &middot; <a href="agent-manifest.json">Manifest</a></p>
+  </footer>
+  <script type="module" src="owners.js"></script>
+</body>
+</html>

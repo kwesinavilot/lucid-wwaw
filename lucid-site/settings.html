@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.otari.ai https://eu.api.otari.ai https://otari.ai https://openrouter.ai https://generativelanguage.googleapis.com https://api.groq.com https://api.openai.com https://api.anthropic.com; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'; require-trusted-types-for 'script'; trusted-types agentify-website">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Connect your own AI model key for Lucid. The key stays in this browser.">
+  <title>Model settings - Lucid</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">L</span> Lucid</a>
+    <nav aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="settings.html" aria-current="page">Model settings</a>
+      <a href="site-owners.html">For site owners</a>
+      <a href="about.html">About and privacy</a>
+    </nav>
+  </header>
+  <main id="main" class="narrow">
+    <h1>Model settings</h1>
+    <p class="lead">Lucid uses your own AI model. Connect an account or paste a key. The key stays in this browser and goes only to the model provider you pick.</p>
+    <ul class="plain-list">
+      <li>The key is saved in this browser only. It is never sent to Lucid&rsquo;s host.</li>
+      <li>Use a key with a spending limit. Connect with Otari and OpenRouter both suggest one.</li>
+      <li>The default model is <code>alibaba/qwen3.8-flash</code> on Otari. Use a model that can call tools.</li>
+    </ul>
+    <div class="actions">
+      <button type="button" id="settings-otari" class="primary">Connect with Otari</button>
+      <button type="button" id="settings-openrouter" class="primary">Connect with OpenRouter</button>
+    </div>
+    <p id="settings-message" class="note" role="status"></p>
+    <p id="assistant-status" role="status">Loading model settings&hellip;</p>
+    <p class="note">Below, choose a provider and paste a key, then select Save and start. That also tests the key and the model against the provider. If you have an agreement loaded in another tab, it is not touched.</p>
+    <div id="agent-app" class="settings-only">
+      <div data-ns-slot="header"></div>
+      <div class="assistant-panels">
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+      </div>
+      <div data-ns-slot="settings"></div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <p>Plain-language summary, not legal advice. Lucid reads the agreement in your browser, with your own model key.</p>
+    <p><a href="about.html">About and privacy</a> &middot; <a href="lucid_agreement_review.network.json">Network file</a> &middot; <a href="agent-manifest.json">Manifest</a></p>
+  </footer>
+  <script type="module" src="settings.js"></script>
+</body>
+</html>

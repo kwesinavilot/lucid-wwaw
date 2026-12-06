@@ -1,0 +1,17 @@
+{
+  "name": "lucid-agent-network",
+  "version": "0.4.1",
+  "description": "Lucid: an open agentic website that reviews agreements in your browser, and Brightloan, a demo site that calls it.",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs --check && node scripts/check-text.mjs",
+    "test": "npm run check && node --test \"shared/verify-quotes/tests/*.test.mjs\" \"lucid-site/tests/*.test.mjs\" \"brightloan-site/tests/*.test.mjs\" \"proxy/tests/*.test.mjs\" \"tests/*.test.mjs\"",
+    "test:e2e": "node --test \"tests/*.test.mjs\"",
+    "test:key-leak": "node --test tests/key-leak.test.mjs",
+    "live:fixtures": "node scripts/live-fixtures.mjs"
+  }
+}

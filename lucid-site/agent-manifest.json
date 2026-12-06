@@ -1,0 +1,82 @@
+{
+  "brand": "Lucid",
+  "networks": [
+    {
+      "name": "lucid_agreement_review",
+      "front_man": "lucid_front",
+      "hocon": "./lucid_agreement_review.network.json",
+      "description": "Reads an agreement in your browser and lists the clauses that could cost you, in plain words, each with a quote that was checked against the text.",
+      "tags": [
+        "agentified-website",
+        "agreement-review"
+      ],
+      "sample_queries": [
+        "Review this agreement for clauses I should know about.",
+        "What does the cancellation clause cost me, in plain words?",
+        "Does this agreement let the company share my data?",
+        "Tell me whether I should sign this agreement."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1",
+    "publisher_funded": false
+  },
+  "allowed_peers": [
+    "http://localhost:8081"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Lucid calls no other site. allowed_peers lists the one site that is expected to be linked with it, the Brightloan demo (http://localhost:8081 locally, replace with its https origin when hosted). Any origin not listed is refused."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "lucid_agreement_review",
+    "front_man": "lucid_front",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1d4ed8"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "lucid_agreement_review",
+        "front_man": "lucid_front",
+        "aliases": [
+          "lucid_agreement_review",
+          "lucid_front"
+        ],
+        "url": "lucid_agreement_review"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_agreement",
+      "list_sections",
+      "search_text",
+      "verify_quotes"
+    ]
+  }
+}

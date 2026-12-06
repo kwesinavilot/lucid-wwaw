@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "brightloan_assistant",
+      "front_man": "brightloan_front",
+      "aliases": [
+        "brightloan_assistant",
+        "brightloan_front"
+      ],
+      "url": "brightloan_assistant"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

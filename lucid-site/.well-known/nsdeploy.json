@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "lucid_agreement_review",
+      "front_man": "lucid_front",
+      "aliases": [
+        "lucid_agreement_review",
+        "lucid_front"
+      ],
+      "url": "lucid_agreement_review"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

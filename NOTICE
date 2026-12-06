@@ -1,0 +1,11 @@
+Lucid Agent Network
+Licensed under the Apache License 2.0 (see LICENSE).
+
+This project builds on the agentic-web project by Cognizant AI Labs
+(https://github.com/cognizant-ai-labs/agentic-web), Apache-2.0:
+- the agentify-website skill (build_network.mjs, templates, references), and
+- the browser runtime copied unchanged into lucid-site/runtime/ and
+  brightloan-site/runtime/ (runtime/LICENSE.txt, also copied to each site).
+
+Copies of the upstream licences are in lucid-site/ and brightloan-site/
+(LICENSE-agentic-web, LICENSE-runtime.txt).

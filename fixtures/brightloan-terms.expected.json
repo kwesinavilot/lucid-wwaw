@@ -1,0 +1,16 @@
+{
+  "agreement": "brightloan-terms.txt",
+  "findings": [
+    {"id": "b1", "category": "auto_renewal_term", "quote": "This agreement renews automatically for another twelve months unless you cancel in writing at least 60 days before the renewal date."},
+    {"id": "b2", "category": "fees_penalties_price", "quote": "We may increase the monthly service fee by up to 15 percent at any time."},
+    {"id": "b3", "category": "data_sharing", "quote": "We may share your personal and financial information with our marketing partners and other third parties."},
+    {"id": "b4", "category": "dispute_resolution", "quote": "You waive any right to bring or join a class action and agree to resolve disputes only through binding individual arbitration."},
+    {"id": "b5", "category": "changes_without_notice", "quote": "We may change these terms at any time without notice by posting the new version on our website."},
+    {"id": "b6", "category": "cancellation_fee", "quote": "If you cancel the agreement during a term, you must pay a cancellation fee equal to three months of the monthly service fee, on top of the balance you still owe."}
+  ],
+  "lookalikes": [
+    {"id": "l1", "quote": "You may cancel this agreement at any time before the first payment is taken and receive a full refund.", "note": "Sounds like a cancellation clause but is favourable to the user."},
+    {"id": "l2", "quote": "We never sell your personal information to anyone, and we share it only with the credit bureaus required by law.", "note": "Mentions sharing but is a limited, legally required disclosure."}
+  ],
+  "not_found": []
+}

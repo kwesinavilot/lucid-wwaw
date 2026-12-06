@@ -1,0 +1,58 @@
+# Changelog
+
+All notable changes to this project are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
+
+## [0.4.1] - 2026-12-07
+
+### Fixed
+- `npm run build` no longer crashes after building both networks. The log line assumed a second argument that the recorded sample step does not have in build mode.
+
+### Changed
+- `docs/video-script.md` and `docs/deployment.md` now use the five manual scenarios of the spec: Brightloan Allow once, Brightloan Decline, Lucid standalone, no key set, and an invented quote. The recorded sample is named as the fallback for judges without a key. `tests/docs.test.mjs` checks the scenario wording.
+- `proxy/README.md` explains why the two allowed paths are the Lucid network path and the Brightloan network path. Brightloan's page needs the second one to run its front man.
+
+## [0.4.0] - 2026-12-07
+
+### Added
+- End-to-end tests in `tests/` that run the real runtime in Node against a fake OpenAI-compatible provider and a fake web serving the sites' real files: a key leak test with the marker key `sk-LEAKTEST-0000` (only the provider's `Authorization` header holds it), offline and throttled cases, a CORS-blocked partner, fail-closed cases (broken manifest, missing or broken network file, wrong network, unlisted peer, bridge that cannot open) and a decline test.
+- Fixture runner for the five agreements with a scripted model, and an opt-in live script, `npm run live:fixtures` (needs your own key in `LUCID_LIVE_KEY`, never committed).
+- Layer 2: publisher-funded proxy source in `proxy/` (Cloudflare Worker) with a daily call and token cap, a per-IP rate limit, one model, two paths, no body logging and no visitor keys, plus tests. Off by default in both manifests. Brightloan's manifest now declares `publisher_funded: false`.
+- Layer 3: a recorded sample on both sites ("Play recorded sample"), generated from the fixtures by `scripts/build-recorded-sample.mjs`, labelled as a recording, with no model.
+- `README.md` for judges, `docs/submission.md`, `docs/video-script.md`, and the exact commands and Stage 1 checklist in `docs/deployment.md`, with the human-only steps marked pending.
+- Root `package.json` with `build`, `check`, `test`, `test:e2e`, `test:key-leak` and `live:fixtures` scripts, and `scripts/check-text.mjs` for the writing rules.
+
+### Changed
+- Lucid's service worker cache is now `lucid-shell-v2` and includes `recorded-sample.js`.
+
+### Known limits
+- No headless browser could be installed in the build environment, so the key leak test records requests in Node instead of in Chromium.
+- No live model run, public deployment or video was done. They are listed as pending in `docs/deployment.md`.
+
+## [0.3.0] - 2026-12-07
+
+### Added
+- Brightloan demo site (`brightloan-site/`), an invented company and a second agentic site that calls Lucid. Network `brightloan_assistant` with one agent, `brightloan_front`, whose tools are the read action `get_terms_text` and Lucid's network URL.
+- Terms of service of about 2,500 words with five planted risky clauses and two harmless look-alikes, copied to `fixtures/brightloan-terms.txt`. The fixture test for it now runs.
+- Sign-up form whose submit is irreversible: it asks the visitor first, never fires on its own, and reports an unknown outcome on a timeout. The assistant cannot tick the terms box or submit.
+- "Review these terms" button and a findings panel. Each quote is checked against the terms on Brightloan's side with a copy of `shared/verify-quotes` (with a drift test), and only verified findings are shown and highlighted. Unverified findings are dropped with a note.
+- Manifest with `allowed_peers` set to the Lucid origin and a closed peer policy, consent card label, strict CSP and `_headers`.
+- Tests for the terms, the action, the request to Lucid (no form fields), submit confirmation, the decline and unavailable paths, and the manifest.
+
+### Fixed
+- `Findings.parseJson` in Lucid looped forever on malformed JSON that ends in a closing brace. It now returns no findings.
+
+## [0.2.0] - 2026-12-06
+
+### Added
+- Lucid site (`lucid-site/`): agent network `lucid_agreement_review` with agents `lucid_front`, `clause_finder`, `plain_explainer` and `agreement_qa`.
+- Four read actions: `get_agreement`, `list_sections`, `search_text`, `verify_quotes`, with a 60,000-character cap cut at a section boundary and an in-memory-only agreement store.
+- Bridge sharing `verify_quotes` and `search_text` with the Brightloan origin only (`docs/bridge-limits.md`).
+- Pages: home and review, model settings, for site owners, about and privacy. States for empty, loading, streaming, success, no findings, partial, no key, model errors, declined consent and offline.
+- Lucid's consent card wording, strict CSP and `_headers`, and an offline service worker.
+- Tests for actions, network, bridge, pages, security and findings.
+
+## [0.1.0] - 2026-12-06
+
+### Added
+- Repository scaffold, licences and deployment notes.
+- `shared/verify-quotes` module with fixtures and tests.
