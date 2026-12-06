@@ -1,0 +1,9 @@
+{
+  "agreement": "clean-short.txt",
+  "findings": [],
+  "lookalikes": [
+    {"id": "l1", "quote": "We do not share them with other organisations.", "note": "Data clause that protects the user."},
+    {"id": "l2", "quote": "You can close your card at any time at any branch, free of charge.", "note": "Free cancellation."}
+  ],
+  "not_found": []
+}

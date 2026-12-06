@@ -1,0 +1,17 @@
+{
+  "agreement": "very-long.txt",
+  "findings": [
+    {
+      "id": "v1",
+      "category": "fees_penalties_price",
+      "quote": "An early termination fee equal to three months of charges applies if you end the agreement before the first year is over."
+    },
+    {
+      "id": "v2",
+      "category": "auto_renewal_term",
+      "quote": "The provider may renew this agreement automatically for successive twelve month terms unless you cancel in writing."
+    }
+  ],
+  "lookalikes": [],
+  "not_found": []
+}

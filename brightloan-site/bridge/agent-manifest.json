@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "brightloan_assistant"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

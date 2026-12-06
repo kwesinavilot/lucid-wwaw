@@ -1,0 +1,10 @@
+{
+  "agreement": "no-data-clause.txt",
+  "findings": [
+    {"id": "n1", "category": "fees_penalties_price", "quote": "Late returns are charged at twice the daily rate."},
+    {"id": "n2", "category": "cancellation_refunds", "quote": "After that, the first day's hire is kept."},
+    {"id": "n3", "category": "liability_disclaimers", "quote": "We are not liable for injury caused by use of a tool against the safety guidance supplied with it."}
+  ],
+  "lookalikes": [],
+  "not_found": ["data_sharing"]
+}

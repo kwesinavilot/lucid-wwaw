@@ -1,0 +1,19 @@
+name = "lucid-judging-proxy"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+
+# Layer 2 is for judging only and is off until the manifests point at this Worker.
+# Do not put the provider key here. Set it with: wrangler secret put PROVIDER_KEY
+[vars]
+# Comma-separated origins of the two deployed sites. Replace the examples.
+ALLOWED_ORIGINS = "https://lucid.example,https://brightloan.example"
+MAX_TOKENS = "2000"
+RATE_LIMIT = "20"
+RATE_WINDOW_SECONDS = "3600"
+DAILY_CALL_CAP = "300"
+DAILY_TOKEN_CAP = "1500000"
+
+# Optional: a KV namespace keeps the counters across restarts.
+# [[kv_namespaces]]
+# binding = "LIMITS"
+# id = "<your KV namespace id>"

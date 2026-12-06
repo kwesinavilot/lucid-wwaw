@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' http://127.0.0.1:8080 https://api.otari.ai https://eu.api.otari.ai https://otari.ai https://openrouter.ai https://generativelanguage.googleapis.com https://api.groq.com https://api.openai.com https://api.anthropic.com; frame-src http://127.0.0.1:8080; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'; require-trusted-types-for 'script'; trusted-types agentify-website">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Brightloan is an invented company for a demonstration. Read its terms, sign up for a pretend loan and ask an assistant to review the terms.">
+  <title>Brightloan: demo site, not a real lender</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the content</a>
+  <p class="demo-banner" role="note">Demo site, not a real lender. Nothing you type here is sent anywhere.</p>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">B</span> Brightloan</a>
+    <nav aria-label="Main">
+      <a href="#signup">Sign up</a>
+      <a href="#terms">Terms</a>
+      <a href="#review">Review the terms</a>
+      <a href="#assistant">Ask the assistant</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section aria-labelledby="home-heading">
+      <h1 id="home-heading">Small personal loans, with the terms in plain sight</h1>
+      <p class="lead">Brightloan is an invented company made to show how two websites can work together. You can read the terms, ask the assistant about them and, if you want, have the Lucid network check them for risky clauses before you sign up.</p>
+    </section>
+
+    <div class="layout">
+      <section id="signup" class="pane" aria-labelledby="signup-heading">
+        <h2 id="signup-heading">Sign up</h2>
+        <p class="note">The form works without the assistant. Only you can tick the terms box and submit it, and you confirm before anything is sent.</p>
+        <form id="signup-form" method="post" action="#" novalidate>
+          <label for="name">Your name</label>
+          <input id="name" name="name" type="text" autocomplete="off" aria-describedby="name-error">
+          <p id="name-error" class="field-error" role="alert"></p>
+          <label for="email">Your email</label>
+          <input id="email" name="email" type="email" autocomplete="off" aria-describedby="email-error">
+          <p id="email-error" class="field-error" role="alert"></p>
+          <label for="amount">Loan amount in dollars (500 to 25000)</label>
+          <input id="amount" name="amount" type="number" inputmode="numeric" min="500" max="25000" step="1" aria-describedby="amount-error">
+          <p id="amount-error" class="field-error" role="alert"></p>
+          <div class="check">
+            <input id="accepted" name="accepted" type="checkbox" aria-describedby="accepted-error">
+            <label for="accepted">I have read and accept the terms of service.</label>
+          </div>
+          <p id="accepted-error" class="field-error" role="alert"></p>
+          <div class="actions">
+            <button type="submit" id="submit-btn" class="primary">Submit application</button>
+          </div>
+          <p id="signup-result" class="state" role="status" hidden></p>
+        </form>
+      </section>
+
+      <section id="terms" class="pane" aria-labelledby="terms-heading">
+        <h2 id="terms-heading">Terms of service</h2>
+        <p id="terms-note" class="note">About 2,500 words. When you ask for a review, each quote that was checked against this text is highlighted here.</p>
+        <div id="terms-text" class="terms-text" tabindex="0" aria-label="Terms of service text"></div>
+      </section>
+    </div>
+
+    <section id="review" class="pane review" aria-labelledby="review-heading">
+      <h2 id="review-heading">Review these terms with Lucid</h2>
+      <p>Lucid is a separate site that looks for clauses that could cost you money or rights. When you press the button, a card asks your permission first. If you allow it, the terms text is sent to Lucid, and it runs in this browser on your own model key. Your name, email and loan amount are never sent.</p>
+      <div class="actions">
+        <button type="button" id="review-btn" class="primary">Review these terms</button>
+        <button type="button" id="recorded-btn" class="secondary">Play recorded sample (no key needed)</button>
+        <a id="lucid-link" class="button secondary" href="http://127.0.0.1:8080/">About Lucid</a>
+      </div>
+      <p id="recorded-note" class="banner" role="status" hidden></p>
+      <div id="review-state" class="state" role="status" aria-live="polite" hidden></div>
+      <div id="review-error" class="state error" role="alert" hidden></div>
+      <div id="review-result" hidden>
+        <p id="removed-note" class="banner" role="status" hidden></p>
+        <p id="summary-text" class="summary"></p>
+        <p id="no-findings" class="banner" hidden>No risky clauses were found that could be checked against the terms. That is not a promise that none exist.</p>
+        <ol id="findings-list" class="findings"></ol>
+        <h3 id="not-found-heading">Not found in these terms</h3>
+        <ul id="not-found-list" class="plain-list"></ul>
+      </div>
+      <p class="disclaimer">Plain-language summary, not legal advice. Lucid cannot tell you whether to sign.</p>
+    </section>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask the Brightloan assistant</h2>
+      <p>Ask about the terms in your own words, or ask it to have Lucid review them. It cannot sign you up or accept the terms for you.</p>
+      <p class="note">Your messages and the terms go to the model provider you choose in the settings below. When you allow a review, the terms also go to Lucid. Your name and email are never sent to either.</p>
+      <p id="assistant-status" role="status">Connecting the assistant&hellip; If this message stays, the assistant could not load. You can still read the terms and sign up.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p>Brightloan is a demo site, not a real lender. Brightloan is an invented company, and these terms do not create a real loan.</p>
+    <p><a href="brightloan_assistant.network.json">Network file</a> &middot; <a href="agent-manifest.json">Manifest</a></p>
+  </footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

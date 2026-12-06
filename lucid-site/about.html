@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.otari.ai https://eu.api.otari.ai https://otari.ai https://openrouter.ai https://generativelanguage.googleapis.com https://api.groq.com https://api.openai.com https://api.anthropic.com; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'; require-trusted-types-for 'script'; trusted-types agentify-website">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="What Lucid sends, to whom, and what it keeps.">
+  <title>About and privacy - Lucid</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">L</span> Lucid</a>
+    <nav aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="settings.html">Model settings</a>
+      <a href="site-owners.html">For site owners</a>
+      <a href="about.html" aria-current="page">About and privacy</a>
+    </nav>
+  </header>
+  <main id="main" class="narrow">
+    <h1>About and privacy</h1>
+    <p class="lead">Lucid helps you understand an agreement. It is a summary, not legal advice, and it never tells you whether to sign.</p>
+    <h2>Who sees what</h2>
+    <table class="privacy">
+      <caption>What each party can see</caption>
+      <thead><tr><th scope="col">Who</th><th scope="col">Sees the agreement text</th><th scope="col">Sees your model key</th><th scope="col">What it keeps</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Your browser</th><td>Yes</td><td>Yes</td><td>The key in this browser&rsquo;s storage if you save it. The agreement only in memory, until you close or reload the tab.</td></tr>
+        <tr><th scope="row">Your model provider (Otari, OpenRouter or the one you pick)</th><td>Yes, the parts the review reads, and your questions</td><td>Yes</td><td>Whatever its own policy says. Check it.</td></tr>
+        <tr><th scope="row">Lucid&rsquo;s host</th><td>No</td><td>No</td><td>Serves the page files. The agreement and the key never reach it.</td></tr>
+        <tr><th scope="row">A site that calls Lucid (such as Brightloan)</th><td>Yes, it sent the text</td><td>No</td><td>Its own page. It asks you first on a card.</td></tr>
+        <tr><th scope="row">Analytics, ads and third parties</th><td>None</td><td>None</td><td>Lucid has no analytics, no third-party scripts and no remote fonts.</td></tr>
+      </tbody>
+    </table>
+    <h2>What stays on your device</h2>
+    <ul class="plain-list">
+      <li>The agreement lives in this tab&rsquo;s memory only. It is not saved to storage, put in the address or written to any log.</li>
+      <li>Your model settings are saved in this browser&rsquo;s local storage if you choose to save them. Delete them in model settings.</li>
+      <li>Very long agreements are cut at a section boundary near 60,000 characters. The page tells you which part was reviewed.</li>
+    </ul>
+    <h2>How it checks itself</h2>
+    <p>A model can invent a quote. So Lucid compares every quote with your text, ignoring only spacing, capital letters and curly quotes. A quote that is not in the agreement is dropped and the page says so. A card is marked Verified only when the quote was found.</p>
+    <h2>Limits</h2>
+    <ul class="plain-list">
+      <li>Lucid can miss a clause or misread one. Read the quote and the agreement.</li>
+      <li>It reads text, not scanned images. PDF files are not read yet.</li>
+      <li>An agreement can try to give the reviewer orders. Lucid treats the text as data, and reports such a sentence as a finding.</li>
+    </ul>
+    <p>Lucid existed before as a Kiroween browser extension. The agent network, the manifest and the cross-site flow were built during the submission period.</p>
+  </main>
+  <footer class="site-footer">
+    <p>Plain-language summary, not legal advice. Lucid reads the agreement in your browser, with your own model key.</p>
+    <p><a href="about.html">About and privacy</a> &middot; <a href="lucid_agreement_review.network.json">Network file</a> &middot; <a href="agent-manifest.json">Manifest</a></p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.otari.ai https://eu.api.otari.ai https://otari.ai https://openrouter.ai https://generativelanguage.googleapis.com https://api.groq.com https://api.openai.com https://api.anthropic.com; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'; require-trusted-types-for 'script'; trusted-types agentify-website">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Lucid reads an agreement in your browser and shows the clauses that could cost you, each with a quote checked against the text.">
+  <title>Lucid: understand an agreement before you sign it</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">L</span> Lucid</a>
+    <nav aria-label="Main">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="settings.html">Model settings</a>
+      <a href="site-owners.html">For site owners</a>
+      <a href="about.html">About and privacy</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section id="view-home" aria-labelledby="home-heading">
+      <h1 id="home-heading">Understand an agreement before you sign it</h1>
+      <p class="lead">Lucid reads the agreement in your browser, with your own AI model key. It lists the clauses that could cost you money or rights, in plain words. Every quote is checked against the text, so a made-up quote is thrown away.</p>
+      <div class="actions">
+        <button type="button" id="sample-btn" class="primary">Try a sample</button>
+        <button type="button" id="recorded-btn" class="secondary">Play recorded sample (no key needed)</button>
+        <a class="button secondary" href="settings.html">Model settings</a>
+      </div>
+      <div class="loader">
+        <h2 id="load-heading">Or load your own</h2>
+        <label for="paste-box">Paste the agreement text</label>
+        <textarea id="paste-box" rows="8" spellcheck="false" autocomplete="off"></textarea>
+        <div class="actions">
+          <button type="button" id="paste-btn" class="primary">Review pasted text</button>
+          <button type="button" id="paste-clear-btn" class="secondary">Clear</button>
+        </div>
+        <label id="drop-zone" class="drop-zone" for="file-input">
+          <span>Drop a .txt file here, or choose one</span>
+          <input id="file-input" type="file" accept=".txt,text/plain">
+        </label>
+        <p id="home-message" role="status" class="note"></p>
+        <p class="note">PDF files are not read yet: copy the text out of the PDF and paste it, or save it as .txt. The text stays in this tab&rsquo;s memory. It is never saved, put in a link or written to a log.</p>
+      </div>
+      <p class="note">Lucid is a public agent network too: <a href="lucid_agreement_review.network.json">read its network file</a>, or see <a href="site-owners.html">how another site can call it</a>.</p>
+    </section>
+
+    <section id="view-review" aria-labelledby="review-heading" hidden>
+      <h1 id="review-heading" tabindex="-1">Review</h1>
+      <p id="status-line" class="status-line" role="status">Model: not set. Characters reviewed: 0. Verified: 0 of 0.</p>
+      <p id="offline-note" class="banner" role="status" hidden>You are offline. The agreement and the sample are still here, but the review needs a connection to your model provider.</p>
+      <div class="review-grid">
+        <section class="pane" id="agreement-pane" aria-labelledby="agreement-heading">
+          <h2 id="agreement-heading">Agreement</h2>
+          <p id="truncation-notice" class="banner" role="status" hidden></p>
+          <div id="agreement-text" class="agreement-text" tabindex="0" aria-label="Agreement text"></div>
+        </section>
+        <section class="pane" id="side-pane" aria-labelledby="findings-heading">
+          <h2 id="findings-heading">Findings</h2>
+          <p id="recorded-note" class="banner" role="status" hidden></p>
+          <div id="state-box" class="state" role="status" aria-live="polite" data-state="empty">No agreement is loaded. Go back to Home to load one.</div>
+          <div id="no-key-box" class="state" hidden>
+            <p><strong>Add your AI model key to start.</strong> Lucid runs on your own key, so nothing is sent to us. Signing in takes you to the provider and back, and the agreement is not kept while you are away, so load it again afterwards.</p>
+            <div class="actions">
+              <button type="button" id="connect-otari" class="primary">Connect with Otari</button>
+              <button type="button" id="connect-openrouter" class="primary">Connect with OpenRouter</button>
+            </div>
+            <p id="connect-message" class="note" role="status"></p>
+            <p class="note"><a href="settings.html">Or paste a key in model settings</a></p>
+          </div>
+          <div id="error-box" class="state error" role="alert" hidden>
+            <p id="error-title"><strong></strong></p>
+            <p id="error-detail"></p>
+          </div>
+          <div id="findings-wrap" hidden>
+            <p id="removed-note" class="banner" role="status" hidden></p>
+            <p id="summary-text" class="summary"></p>
+            <p id="no-findings" class="banner" hidden>No risky clauses were found in the part of the agreement that was reviewed. That is not a promise that none exist.</p>
+            <ol id="findings-list" class="findings"></ol>
+            <h3 id="not-found-heading">Not found in this agreement</h3>
+            <ul id="not-found-list" class="plain-list"></ul>
+          </div>
+          <p id="disclaimer" class="disclaimer">Plain-language summary, not legal advice</p>
+          <div class="actions">
+            <button type="button" id="review-btn" class="primary" disabled>Review this agreement</button>
+            <button type="button" id="clear-btn" class="secondary">Clear and go back</button>
+          </div>
+        </section>
+      </div>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask about this agreement</h2>
+        <p>Ask in your own words, such as &ldquo;can they raise the price?&rdquo;. The answer quotes the agreement.</p>
+        <p class="note">Your messages and the agreement text go to the model provider you choose in the settings below. Nothing else leaves this page.</p>
+        <p id="assistant-status" role="status">Connecting the assistant&hellip; If this message stays, the assistant could not load. You can still read the agreement.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p>Plain-language summary, not legal advice. Lucid reads the agreement in your browser, with your own model key.</p>
+    <p><a href="about.html">About and privacy</a> &middot; <a href="lucid_agreement_review.network.json">Network file</a> &middot; <a href="agent-manifest.json">Manifest</a></p>
+  </footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
