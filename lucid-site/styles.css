@@ -152,3 +152,69 @@ table.privacy { width: 100%; border-collapse: collapse; font-size: .95rem; }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
 }
+
+/* Model settings and the connect flow. The runtime renders the panel; it is themed here.
+   Body text is 16px, hints 14px, controls 44px tall, and every colour comes from the
+   theme variables above (tests/ui-contrast.test.mjs checks the 4.5:1 ratio). */
+:root { --link: var(--primary); --warn: #8a4a00; }
+@media (prefers-color-scheme: dark) { :root { --link: #9db8ff; --warn: #fbbf24; } }
+#agent-app .ns-settings { margin-top: 1rem; border: 2px solid var(--border); border-radius: 10px; background: var(--panel); color: var(--fg); font-size: 1rem; line-height: 1.5; }
+#agent-app .ns-settings[open] { border-color: var(--link); }
+#agent-app .ns-settings summary, #agent-app .ns-settings-advanced > summary { display: flex; align-items: center; gap: .6rem; min-height: 2.75rem; padding: .5rem .85rem; cursor: pointer; font-weight: 700; color: var(--fg); list-style: none; }
+#agent-app .ns-settings summary::-webkit-details-marker { display: none; }
+#agent-app .ns-settings summary::after { content: ""; flex: none; width: .55rem; height: .55rem; margin-left: auto; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); transition: transform .15s; }
+#agent-app .ns-settings[open] > summary::after, #agent-app .ns-settings-advanced[open] > summary::after { transform: rotate(-135deg); }
+#agent-app .ns-settings summary:hover { background: var(--bg); }
+#agent-app .ns-settings-body { padding: .5rem .85rem 1rem; gap: .85rem; }
+#agent-app .ns-settings-body label, #agent-app .ns-or { color: var(--fg); font-size: 1rem; font-weight: 600; }
+#agent-app .ns-settings-body input[type=text], #agent-app .ns-settings-body input[type=password], #agent-app .ns-settings-body input:not([type]), #agent-app .ns-settings-body select { min-height: 2.75rem; padding: .5rem .65rem; font-size: 1rem; border: 1px solid var(--border); border-radius: 8px; background: var(--panel); color: var(--fg); width: 100%; max-width: 100%; }
+#agent-app .ns-hint, #agent-app .ns-key-providers small { font-size: .875rem; line-height: 1.45; color: var(--muted); font-weight: 400; margin-top: 0; }
+#agent-app .ns-hint.warn { color: var(--warn); }
+#agent-app .ns-in-use { font-size: 1rem; color: var(--fg); }
+#agent-app .ns-key-help { padding: .85rem; border: 1px solid var(--border); background: var(--bg); color: var(--fg); }
+#agent-app .ns-key-help p { font-size: 1rem; }
+#agent-app .ns-key-help > a, #agent-app .ns-openrouter-key a, #agent-app .ns-otari-key a { color: var(--link); font-weight: 600; }
+#agent-app .ns-key-providers a { display: inline-block; min-height: 2.75rem; padding: .5rem .75rem; border: 1px solid var(--link); color: var(--link); background: var(--panel); }
+#agent-app .ns-start-actions { gap: .6rem; }
+#agent-app .ns-settings-body button { min-height: 2.75rem; padding: .5rem 1rem; font-size: 1rem; font-weight: 600; background: var(--ns-primary); color: #fff; border: 1px solid var(--ns-primary); border-radius: 8px; }
+#agent-app .ns-settings-body button.ghost { background: transparent; color: var(--fg); border-color: var(--border); }
+#agent-app .ns-settings-advanced { border-top: 1px solid var(--border); margin-top: .25rem; }
+#agent-app .ns-settings-advanced > summary { padding-left: 0; padding-right: 0; }
+#agent-app .ns-settings summary:focus-visible, #agent-app .ns-settings-body :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.settings-only .ns-settings > summary { display: none; }
+.settings-only .ns-settings { margin-top: .5rem; }
+
+.assistant-status-row { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin: .75rem 0; padding: .6rem .85rem; border: 1px solid var(--border); border-radius: 10px; background: var(--panel); }
+.assistant-status-row p { margin: 0; flex: 1 1 18rem; }
+.assistant-status-row .actions { margin: 0; }
+.before-start { padding: .6rem .85rem; border-left: 4px solid var(--link); background: var(--panel); border-radius: 0 8px 8px 0; }
+.step { margin: 1.25rem 0; padding: 1rem; border: 1px solid var(--border); border-radius: 10px; background: var(--panel); }
+.step h2 { display: flex; align-items: center; gap: .6rem; margin: 0 0 .5rem; }
+.step-num { display: inline-grid; place-items: center; flex: none; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--primary); color: var(--primary-fg); font-size: 1rem; }
+.step .actions { margin: .5rem 0; }
+.setup-card { display: grid; gap: .5rem; margin: 0 0 .75rem; }
+.setup-card div { display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
+.setup-card dt { flex: 0 0 6rem; font-weight: 700; }
+.setup-card dd { margin: 0; overflow-wrap: anywhere; min-width: 0; }
+.test-result { margin: .75rem 0 0; padding: .6rem .75rem; border: 1px solid var(--border); border-radius: 8px; overflow-wrap: anywhere; }
+.test-result:empty { display: none; }
+.test-result[data-state="loading"] { border-style: dashed; }
+.test-result[data-state="loading"]::before { content: "Working: "; font-weight: 700; }
+.test-result[data-state="ok"] { border-color: var(--ok-fg); color: var(--ok-fg); }
+.test-result[data-state="ok"]::before { content: "Success: "; font-weight: 700; }
+.test-result[data-state="error"] { border: 2px solid var(--high-fg); background: var(--high-bg); color: var(--high-fg); }
+.test-result[data-state="error"]::before { content: "Problem: "; font-weight: 700; }
+.state-label { margin: 0 0 .25rem; font-size: .85rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.state[data-state="empty"] { border-style: dashed; }
+.state.error { border-width: 2px; background: var(--high-bg); color: var(--high-fg); }
+.state.error .state-label { color: var(--high-fg); }
+#no-key-box { border-width: 2px; border-color: var(--link); }
+@media (max-width: 480px) {
+  .step .actions > *, .assistant-status-row .actions > *, #no-key-box .actions > *, .step > button { width: 100%; text-align: center; }
+  .assistant-status-row .actions { width: 100%; flex-direction: column; }
+  #agent-app .ns-start-actions, #agent-app .ns-profile-actions, #agent-app .ns-key-providers { flex-direction: column; align-items: stretch; }
+  #agent-app .ns-start-actions button, #agent-app .ns-profile-actions button, #agent-app .ns-key-providers a { width: 100%; align-self: stretch; text-align: center; }
+  #agent-app .ns-or { text-align: center; }
+  .setup-card dt { flex-basis: 100%; }
+  .step { padding: .75rem; }
+}

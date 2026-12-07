@@ -23,27 +23,53 @@
   </header>
   <main id="main" class="narrow">
     <h1>Model settings</h1>
-    <p class="lead">Lucid uses your own AI model. Connect an account or paste a key. The key stays in this browser and goes only to the model provider you pick.</p>
+    <p class="lead">Lucid uses your own AI model. Follow the steps below. The key stays in this browser and goes only to the model provider you pick.</p>
     <ul class="plain-list">
       <li>The key is saved in this browser only. It is never sent to Lucid&rsquo;s host.</li>
       <li>Use a key with a spending limit. Connect with Otari and OpenRouter both suggest one.</li>
       <li>The default model is <code>alibaba/qwen3.8-flash</code> on Otari. Use a model that can call tools.</li>
     </ul>
-    <div class="actions">
-      <button type="button" id="settings-otari" class="primary">Connect with Otari</button>
-      <button type="button" id="settings-openrouter" class="primary">Connect with OpenRouter</button>
-    </div>
-    <p id="settings-message" class="note" role="status"></p>
-    <p id="assistant-status" role="status">Loading model settings&hellip;</p>
-    <p class="note">Below, choose a provider and paste a key, then select Save and start. That also tests the key and the model against the provider. If you have an agreement loaded in another tab, it is not touched.</p>
-    <div id="agent-app" class="settings-only">
-      <div data-ns-slot="header"></div>
-      <div class="assistant-panels">
-        <div data-ns-slot="chat"></div>
-        <div data-ns-slot="agents"></div>
+
+    <section class="step" id="step-current" aria-labelledby="step-current-heading">
+      <h2 id="step-current-heading"><span class="step-num" aria-hidden="true">1</span> Current setup</h2>
+      <dl id="settings-current" class="setup-card">
+        <div><dt>Provider</dt><dd id="current-provider">Loading&hellip;</dd></div>
+        <div><dt>Model</dt><dd id="current-model">Loading&hellip;</dd></div>
+        <div><dt>Key</dt><dd id="current-key">Loading&hellip;</dd></div>
+      </dl>
+      <p id="assistant-status" role="status">Loading model settings&hellip;</p>
+    </section>
+
+    <section class="step" id="step-connect" aria-labelledby="step-connect-heading">
+      <h2 id="step-connect-heading"><span class="step-num" aria-hidden="true">2</span> Connect an account</h2>
+      <p class="note">Sign in and approve a key for this site. There is nothing to copy.</p>
+      <div class="actions">
+        <button type="button" id="settings-otari" class="primary">Connect with Otari</button>
+        <button type="button" id="settings-openrouter" class="primary">Connect with OpenRouter</button>
       </div>
-      <div data-ns-slot="settings"></div>
-    </div>
+      <p id="settings-message" class="note" role="status"></p>
+    </section>
+
+    <section class="step" id="step-key" aria-labelledby="step-key-heading">
+      <h2 id="step-key-heading"><span class="step-num" aria-hidden="true">3</span> Or paste a key</h2>
+      <p class="note">Choose a provider, paste your API key, then select Save and start. That also tests the key and the model against the provider. If you have an agreement loaded in another tab, it is not touched.</p>
+      <button type="button" id="open-settings" class="secondary">Go to the key field</button>
+      <div id="agent-app" class="settings-only">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+
+    <section class="step" id="settings-test-area" aria-labelledby="step-test-heading">
+      <h2 id="step-test-heading"><span class="step-num" aria-hidden="true">4</span> Test my model</h2>
+      <p class="note">Sends one short prompt with no agreement text, and checks that the model can call tools.</p>
+      <button type="button" id="settings-test" class="secondary">Test my model</button>
+      <p id="settings-test-result" class="test-result" role="status" data-state="idle"></p>
+    </section>
   </main>
   <footer class="site-footer">
     <p>Plain-language summary, not legal advice. Lucid reads the agreement in your browser, with your own model key.</p>

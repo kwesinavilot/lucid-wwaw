@@ -87,7 +87,13 @@
       <h2 id="assistant-heading">Ask the Brightloan assistant</h2>
       <p>Ask about the terms in your own words, or ask it to have Lucid review them. It cannot sign you up or accept the terms for you.</p>
       <p class="note">Your messages and the terms go to the model provider you choose in the settings below. When you allow a review, the terms also go to Lucid. Your name and email are never sent to either.</p>
-      <p id="assistant-status" role="status">Connecting the assistant&hellip; If this message stays, the assistant could not load. You can still read the terms and sign up.</p>
+      <p class="before-start"><strong>Before you start:</strong> the assistant needs your own AI model key. Your key stays in this browser and goes only to the provider you pick. Use a key with a spending limit.</p>
+      <div class="assistant-status-row">
+        <p id="assistant-status" role="status">Connecting the assistant&hellip; If this message stays, the assistant could not load. You can still read the terms and sign up.</p>
+        <div class="actions">
+          <button type="button" id="open-settings" class="secondary">Model settings</button>
+        </div>
+      </div>
       <div id="agent-app">
         <div data-ns-slot="header"></div>
         <div class="assistant-panels">
