@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { StubDocument } from "./stub_document.mjs";
+import { StubElement } from "./stub_element.mjs";
 
 const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
 const document = StubDocument.fromHtml(html, "http://localhost:8081/");
@@ -62,7 +63,7 @@ class PageTest {
       const source = await readFile(new URL(`../${file}`, import.meta.url), "utf8");
       const ids = [...source.matchAll(/(?:\bel|getElementById|querySelector)\(\s*"#?([a-z][\w-]*)"/g)].map((m) => m[1]);
       for (const id of ids) {
-        if (id === "ns-msgs" || id === "ns-input") {
+        if (id === "ns-msgs" || id === "ns-input" || id === "ns-key") {
           continue;
         }
         assert.ok(html.includes(`id="${id}"`), `${file} uses #${id}, missing in index.html`);
@@ -239,3 +240,57 @@ test("a review shows only locally verified findings and never reads the form", P
 test("declined and unavailable reviews leave the sign-up form working", PageTest.testDeclinedAndUnavailableLeaveTheFormWorking);
 test("a missing engine or key stops the review with a message", PageTest.testNoEngineAndNoKey);
 test("no code or action submits the form or ticks the box", PageTest.testNothingAutoSubmits);
+
+/**
+ * Checks of the model settings button.
+ */
+class SettingsButtonTest {
+  /**
+   * The page explains the key before the assistant, and has the settings button, with the
+   * demo banner and footer kept and no inline script or handler.
+   */
+  static testMarkup() {
+    assert.match(html, /Before you start:<\/strong> the assistant needs your own AI model key/);
+    assert.match(html, /<button type="button" id="open-settings"[^>]*>/);
+    assert.ok(html.indexOf("Before you start") < html.indexOf('id="assistant-status"'));
+    assert.match(html, /Use a key with a spending limit/);
+    assert.match(html, /stays in this browser/);
+    assert.match(html, /class="demo-banner"/);
+    assert.match(html, /Brightloan is a demo site, not a real lender/);
+    assert.ok(!/<script(?![^>]*\ssrc=)/.test(html), "an inline script");
+    assert.ok(!/\son[a-z]+\s*=/i.test(html), "an inline handler");
+  }
+
+  /**
+   * The handler opens the details and focuses the key field; the status gives a call to action.
+   */
+  static testOpenSettingsAndStatus() {
+    const details = new StubElement("details");
+    details.open = false;
+    let scrolled = false;
+    details.scrollIntoView = () => { scrolled = true; };
+    const key = new StubElement("input");
+    const button = el("open-settings");
+    document.provide("#agent-app .ns-settings", [details]);
+    document.provide("#ns-key", [key]);
+    document.provide("#open-settings", [button]);
+    AssistantMount.openSettings();
+    assert.equal(details.open, true);
+    assert.equal(scrolled, true);
+    assert.equal(key.focused, true);
+    const status = el("assistant-status");
+    AssistantMount.showKeyState(status, true, AssistantMount.NO_KEY_TEXT);
+    assert.match(status.textContent, /Open model settings/);
+    assert.match(status.textContent, /sign-up form works without it/);
+    assert.equal(button.textContent, "Open model settings");
+    AssistantMount.showKeyState(status, false, AssistantMount.NO_KEY_TEXT);
+    assert.equal(button.textContent, "Model settings");
+    details.open = false;
+    AssistantMount.wireSettingsButton();
+    button.dispatch("click");
+    assert.equal(details.open, true);
+  }
+}
+
+test("the assistant section explains the key and has a settings button", SettingsButtonTest.testMarkup);
+test("the settings button opens the panel and the no-key status says what to do", SettingsButtonTest.testOpenSettingsAndStatus);

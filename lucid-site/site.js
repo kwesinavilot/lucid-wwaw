@@ -16,6 +16,11 @@ export class AssistantMount {
   static GREETING = "I read the agreement you loaded and can answer questions about it, quoting its words. I cannot say whether you should sign it.";
 
   /**
+   * The status line when no key is saved: what to do and where.
+   */
+  static NO_KEY_TEXT = "The assistant needs your own AI model key. Select Open model settings, then connect Otari or OpenRouter, or paste a key.";
+
+  /**
    * The last consent decision, for the page to explain a declined review.
    */
   static lastConsent = null;
@@ -37,9 +42,7 @@ export class AssistantMount {
       AssistantMount.engine = booted.engine;
       booted.engine.onConsent = AssistantMount.consent;
       const needsKey = AssistantMount.needsKey(booted.engine);
-      status.textContent = needsKey
-        ? "Assistant needs your AI provider key. Add it in AI model settings below."
-        : "Assistant connected to this page.";
+      AssistantMount.showKeyState(status, needsKey, AssistantMount.NO_KEY_TEXT);
       if (!needsKey) {
         AssistantMount.greet();
       }
@@ -49,6 +52,51 @@ export class AssistantMount {
       status.textContent = "The assistant could not load. You can still read the agreement.";
       AssistantMount.bootError = error;
       return null;
+    }
+  }
+
+  /**
+   * Open the runtime's model settings, scroll them into view and focus the key field, so
+   * the settings are never hidden behind a collapsed panel.
+   */
+  static openSettings() {
+    const details = document.querySelector("#agent-app .ns-settings");
+    if (details) {
+      details.open = true;
+      if (typeof details.scrollIntoView === "function") {
+        details.scrollIntoView({ block: "start" });
+      }
+    }
+    const key = document.querySelector("#ns-key");
+    if (key) {
+      key.focus();
+    }
+  }
+
+  /**
+   * Set the status line and the settings button for the visitor's key state.
+   *
+   * :param status: The status line element.
+   * :param needsKey: True when no key is saved.
+   * :param noKeyText: The call to action shown when no key is saved.
+   */
+  static showKeyState(status, needsKey, noKeyText) {
+    status.textContent = needsKey ? noKeyText : "Assistant connected to this page.";
+    const button = document.querySelector("#open-settings");
+    if (button) {
+      button.textContent = needsKey ? "Open model settings" : "Model settings";
+      button.className = needsKey ? "primary" : "secondary";
+    }
+  }
+
+  /**
+   * Wire the "Open model settings" button. Runs before the runtime boots, so the button
+   * works as soon as the page loads, and does nothing harmful if boot failed.
+   */
+  static wireSettingsButton() {
+    const button = document.querySelector("#open-settings");
+    if (button) {
+      button.addEventListener("click", AssistantMount.openSettings);
     }
   }
 
@@ -88,6 +136,10 @@ export class AssistantMount {
     AssistantMount.lastConsent = answer;
     return answer;
   }
+}
+
+if (typeof window !== "undefined") {
+  AssistantMount.wireSettingsButton();
 }
 
 // Boot only in a browser. Node tests import this file to check the wording.
