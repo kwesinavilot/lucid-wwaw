@@ -29,6 +29,17 @@ Headers per site (replace `<network>`: `lucid_agreement_review` or `brightloan_a
 Do not send `X-Frame-Options` or `frame-ancestors` for `bridge/`. Do not add the CORS
 header to anything else.
 
+## Vercel (two projects, no build)
+
+The generated files are committed, so Vercel needs no build. The repository root must not be the project root, because its `npm run build` needs the gitignored `.vendor/aw` skill and fails. Create two Vercel projects from the same repository:
+
+| Project | Root Directory | Framework Preset | Build Command | Output Directory |
+| --- | --- | --- | --- | --- |
+| Lucid | `lucid-site` | Other | empty | `.` |
+| Brightloan | `brightloan-site` | Other | empty | `.` |
+
+Leave Install Command empty too. Vercel does not read `_headers`, so each site has a `vercel.json` with the same CORS and Content-Security-Policy headers. After editing a `_headers` file, regenerate the matching `vercel.json` rules by hand; `tests/vercel-config.test.mjs` fails when they differ.
+
 ## Get the build skill
 
 `.vendor/` is not committed. The build and the file server come from the agentic-web skill (Apache-2.0). To fetch it:
