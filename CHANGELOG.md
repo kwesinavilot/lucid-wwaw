@@ -2,6 +2,14 @@
 
 All notable changes to this project are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.4.2] - 2026-12-07
+
+### Fixed
+- Deploying to Vercel failed because the repository root ran `npm run build`, which needs the gitignored `.vendor/aw` skill. Each site is now deployed as its own Vercel project with Root Directory set to the site folder and no build step.
+
+### Added
+- `lucid-site/vercel.json` and `brightloan-site/vercel.json` carry the same CORS and Content-Security-Policy headers as each `_headers` file, since Vercel does not read `_headers`. `tests/vercel-config.test.mjs` keeps them in sync.
+
 ## [0.4.1] - 2026-12-07
 
 ### Fixed
